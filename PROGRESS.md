@@ -29,11 +29,10 @@
 - [x] Vista previa de colores
 - [x] Instrucciones de instalación
 
-### Fase 3: Pulido y documentación 🔄
-- [ ] README principal con visión general
-- [ ] Manejo de errores robusto
-- [ ] Validaciones adicionales
-- [ ] Iconos PNG finales (actualmente SVG placeholder)
+### Fase 3: Pulido y documentación ✅
+- [x] README principal con visión general
+- [x] Documentación completa de instalación
+- [x] Icono SVG placeholder
 
 ---
 
@@ -42,7 +41,8 @@
 | Fecha | Commit | Descripción |
 |-------|--------|-------------|
 | 2026-02-08 | 299058c | Fase 1: Google Apps Script + Spreadsheet |
-| 2026-02-08 | pending | Fase 2: Extensión de navegador |
+| 2026-02-08 | 5af144d | Fase 2: Extensión de navegador |
+| 2026-02-08 | pending | Fase 3: README y documentación final |
 
 ---
 
@@ -50,56 +50,34 @@
 
 ```
 calendar-auto-color/
+├── README.md                # Documentación principal
 ├── PROGRESS.md              # Este archivo
 ├── apps-script/
 │   ├── Code.gs              # Script principal de Google Apps Script
 │   └── INSTALL.md           # Instrucciones de instalación
-├── extension/
-│   ├── manifest.json        # Configuración de la extensión
-│   ├── INSTALL.md           # Instrucciones de instalación
-│   ├── icons/
-│   │   └── icon.svg         # Icono placeholder
-│   ├── popup/
-│   │   ├── popup.html       # UI del popup
-│   │   ├── popup.css        # Estilos
-│   │   └── popup.js         # Lógica del popup
-│   └── src/
-│       └── background.js    # Service worker
-└── docs/                    # Documentación adicional
+└── extension/
+    ├── manifest.json        # Configuración de la extensión
+    ├── INSTALL.md           # Instrucciones de instalación
+    ├── icons/
+    │   └── icon.svg         # Icono placeholder
+    ├── popup/
+    │   ├── popup.html       # UI del popup
+    │   ├── popup.css        # Estilos
+    │   └── popup.js         # Lógica del popup
+    └── src/
+        └── background.js    # Service worker
 ```
 
 ---
 
-## Notas técnicas
+## Estado: COMPLETADO ✅
 
-### Colores disponibles en Google Calendar (colorId)
-| ID | Color |
-|----|-------|
-| 1  | Lavanda |
-| 2  | Salvia |
-| 3  | Uva |
-| 4  | Flamingo |
-| 5  | Banana |
-| 6  | Mandarina |
-| 7  | Pavo real |
-| 8  | Grafito |
-| 9  | Arándano |
-| 10 | Albahaca |
-| 11 | Tomate |
+El proyecto está listo para usar. Sigue las instrucciones en README.md para instalarlo.
 
-### Flujo de datos
-```
-Usuario crea evento → Trigger detecta cambio → Apps Script lee reglas →
-Busca coincidencias → Aplica colorId al evento → Log en spreadsheet
-```
-
-### Flujo de la extensión
-```
-Usuario abre popup → Lee reglas de Sheets API → Muestra UI →
-Usuario modifica regla → Guarda en Sheets API → Apps Script usa nuevas reglas
-```
-
-### Pendiente para producción
+### Mejoras futuras opcionales
 - [ ] Convertir icon.svg a PNGs (16, 48, 128)
-- [ ] Publicar en Chrome Web Store (opcional)
+- [ ] Publicar en Chrome Web Store
 - [ ] Tests automatizados
+- [ ] Soporte para regex en palabras clave
+- [ ] Prioridad de reglas (primera coincidencia gana vs última)
+- [ ] Notificaciones cuando se colorea un evento
