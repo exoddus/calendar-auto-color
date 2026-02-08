@@ -31,8 +31,9 @@
 
 ### Fase 3: Pulido y documentación ✅
 - [x] README principal con visión general
-- [x] Documentación completa de instalación
-- [x] Icono SVG placeholder
+- [x] Documentación completa de instalación (docs/INSTALACION.md)
+- [x] Iconos PNG generados (16, 48, 128)
+- [x] Script de generación de iconos
 
 ---
 
@@ -75,7 +76,7 @@ calendar-auto-color/
 El proyecto está listo para usar. Sigue las instrucciones en README.md para instalarlo.
 
 ### Mejoras futuras opcionales
-- [ ] Convertir icon.svg a PNGs (16, 48, 128)
+- [x] Convertir icon.svg a PNGs (16, 48, 128) ✅
 - [ ] Publicar en Chrome Web Store
 - [ ] Tests automatizados
 - [ ] Soporte para regex en palabras clave
