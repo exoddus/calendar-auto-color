@@ -10,29 +10,30 @@
 
 ## Fases del proyecto
 
-### Fase 1: Google Apps Script + Spreadsheet
-- [ ] Crear estructura del spreadsheet de reglas
-- [ ] Script principal con lógica de coloreo
-- [ ] Función para leer reglas del spreadsheet
-- [ ] Función para procesar evento y asignar color
-- [ ] Configurar triggers (onCreate, onUpdate)
-- [ ] Hoja de configuración de calendarios activos
-- [ ] Menú personalizado en el spreadsheet
-- [ ] Testing manual
+### Fase 1: Google Apps Script + Spreadsheet ✅
+- [x] Crear estructura del spreadsheet de reglas
+- [x] Script principal con lógica de coloreo
+- [x] Función para leer reglas del spreadsheet
+- [x] Función para procesar evento y asignar color
+- [x] Configurar triggers (onCreate, onUpdate)
+- [x] Hoja de configuración de calendarios activos
+- [x] Menú personalizado en el spreadsheet
+- [x] Instrucciones de instalación
 
-### Fase 2: Extensión de navegador
-- [ ] Estructura básica de la extensión (manifest.json)
-- [ ] Popup UI para gestionar reglas
-- [ ] Conexión con Google Sheets API
-- [ ] CRUD de reglas desde la extensión
-- [ ] Selector de calendarios
-- [ ] Vista previa de colores
+### Fase 2: Extensión de navegador ✅
+- [x] Estructura básica de la extensión (manifest.json)
+- [x] Popup UI para gestionar reglas
+- [x] Conexión con Google Sheets API
+- [x] CRUD de reglas desde la extensión
+- [x] Selector de calendarios
+- [x] Vista previa de colores
+- [x] Instrucciones de instalación
 
-### Fase 3: Pulido y documentación
-- [ ] Documentación de instalación
+### Fase 3: Pulido y documentación 🔄
+- [ ] README principal con visión general
 - [ ] Manejo de errores robusto
-- [ ] Logs de actividad
-- [ ] Optimizaciones de rendimiento
+- [ ] Validaciones adicionales
+- [ ] Iconos PNG finales (actualmente SVG placeholder)
 
 ---
 
@@ -40,7 +41,32 @@
 
 | Fecha | Commit | Descripción |
 |-------|--------|-------------|
-| - | - | Proyecto iniciado |
+| 2026-02-08 | 299058c | Fase 1: Google Apps Script + Spreadsheet |
+| 2026-02-08 | pending | Fase 2: Extensión de navegador |
+
+---
+
+## Estructura del proyecto
+
+```
+calendar-auto-color/
+├── PROGRESS.md              # Este archivo
+├── apps-script/
+│   ├── Code.gs              # Script principal de Google Apps Script
+│   └── INSTALL.md           # Instrucciones de instalación
+├── extension/
+│   ├── manifest.json        # Configuración de la extensión
+│   ├── INSTALL.md           # Instrucciones de instalación
+│   ├── icons/
+│   │   └── icon.svg         # Icono placeholder
+│   ├── popup/
+│   │   ├── popup.html       # UI del popup
+│   │   ├── popup.css        # Estilos
+│   │   └── popup.js         # Lógica del popup
+│   └── src/
+│       └── background.js    # Service worker
+└── docs/                    # Documentación adicional
+```
 
 ---
 
@@ -61,7 +87,19 @@
 | 10 | Albahaca |
 | 11 | Tomate |
 
-### Estructura del Spreadsheet
-- **Hoja "Reglas"**: palabra_clave | color_id | buscar_en (titulo/descripcion/ambos) | activa
-- **Hoja "Calendarios"**: calendar_id | nombre | activo
-- **Hoja "Logs"**: fecha | evento | accion | resultado
+### Flujo de datos
+```
+Usuario crea evento → Trigger detecta cambio → Apps Script lee reglas →
+Busca coincidencias → Aplica colorId al evento → Log en spreadsheet
+```
+
+### Flujo de la extensión
+```
+Usuario abre popup → Lee reglas de Sheets API → Muestra UI →
+Usuario modifica regla → Guarda en Sheets API → Apps Script usa nuevas reglas
+```
+
+### Pendiente para producción
+- [ ] Convertir icon.svg a PNGs (16, 48, 128)
+- [ ] Publicar en Chrome Web Store (opcional)
+- [ ] Tests automatizados

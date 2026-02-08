@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar Auto-Color</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>Calendar Auto-Color</h1>
+      <p class="subtitle">Gestiona tus reglas de coloreo</p>
+    </header>
+
+    <!-- Connection Status -->
+    <div id="connection-status" class="status disconnected">
+      <span class="status-dot"></span>
+      <span class="status-text">No conectado</span>
+    </div>
+
+    <!-- Setup Section (shown when not connected) -->
+    <section id="setup-section" class="section">
+      <h2>Configuración inicial</h2>
+      <div class="input-group">
+        <label for="spreadsheet-id">ID del Spreadsheet:</label>
+        <input type="text" id="spreadsheet-id" placeholder="1BxiM...">
+        <small>Encuentra el ID en la URL de tu spreadsheet</small>
+      </div>
+      <button id="connect-btn" class="btn primary">Conectar con Google</button>
+    </section>
+
+    <!-- Main Section (shown when connected) -->
+    <section id="main-section" class="section hidden">
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="rules">Reglas</button>
+        <button class="tab" data-tab="calendars">Calendarios</button>
+      </div>
+
+      <!-- Rules Tab -->
+      <div id="rules-tab" class="tab-content active">
+        <div class="rules-header">
+          <h3>Reglas de coloreo</h3>
+          <button id="add-rule-btn" class="btn small">+ Nueva</button>
+        </div>
+
+        <div id="rules-list" class="rules-list">
+          <!-- Rules will be inserted here -->
+        </div>
+
+        <!-- Add/Edit Rule Form -->
+        <div id="rule-form" class="rule-form hidden">
+          <h4 id="form-title">Nueva regla</h4>
+          <input type="hidden" id="rule-index" value="-1">
+
+          <div class="input-group">
+            <label for="keyword">Palabra clave:</label>
+            <input type="text" id="keyword" placeholder="reunión, urgente, etc.">
+          </div>
+
+          <div class="input-group">
+            <label for="color-select">Color:</label>
+            <div id="color-picker" class="color-picker">
+              <!-- Color swatches -->
+            </div>
+            <input type="hidden" id="color-select" value="1">
+          </div>
+
+          <div class="input-group">
+            <label for="search-in">Buscar en:</label>
+            <select id="search-in">
+              <option value="ambos">Título y descripción</option>
+              <option value="titulo">Solo título</option>
+              <option value="descripcion">Solo descripción</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button id="cancel-rule-btn" class="btn secondary">Cancelar</button>
+            <button id="save-rule-btn" class="btn primary">Guardar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendars Tab -->
+      <div id="calendars-tab" class="tab-content">
+        <h3>Calendarios activos</h3>
+        <p class="info">Selecciona los calendarios que quieres procesar.</p>
+        <div id="calendars-list" class="calendars-list">
+          <!-- Calendars will be inserted here -->
+        </div>
+        <button id="refresh-calendars-btn" class="btn secondary">Actualizar lista</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button id="sync-btn" class="btn secondary small">Sincronizar</button>
+      <button id="disconnect-btn" class="btn danger small">Desconectar</button>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span>Cargando...</span>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
